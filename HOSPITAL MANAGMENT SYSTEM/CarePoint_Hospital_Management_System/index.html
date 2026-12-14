@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePoint | Hospital Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✚</span><span>care<span class="brand-light">point</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#overview" data-page="overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#patients" data-page="patients"><span>♙</span> Patients</a>
+        <a class="nav-link" href="#appointments" data-page="appointments"><span>▣</span> Appointments</a>
+        <a class="nav-link" href="#doctors" data-page="doctors"><span>⚕</span> Doctors</a>
+        <a class="nav-link" href="#billing" data-page="billing"><span>▤</span> Billing</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><b>Need a hand?</b><p>Explore the demo dashboard and manage your hospital workflow.</p><a href="#help">Help center →</a></div>
+        <div class="profile-mini"><div class="avatar purple">AD</div><div><b>Admin User</b><small>Administrator</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="pageCrumb">Overview</b></div>
+        <div class="top-actions"><span class="date-chip" id="today"></span><button class="icon-btn" title="Notifications">♧<i></i></button><div class="avatar teal">AD</div></div>
+      </header>
+
+      <section class="page active-page" id="overview">
+        <div class="welcome-row"><div><div class="eyebrow">MONDAY, YOUR HOSPITAL AT A GLANCE</div><h1>Good morning, Admin <span>✦</span></h1><p class="muted">Here’s what’s happening at CarePoint today.</p></div><button class="primary-btn" data-open-modal="appointmentModal">＋ New appointment</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total patients</span><span class="stat-icon blue">♙</span></div><strong id="patientCount">1,248</strong><div class="stat-foot"><span class="trend">↗ 12.8%</span> <span>vs. last month</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Appointments</span><span class="stat-icon green">▣</span></div><strong id="appointmentCount">86</strong><div class="stat-foot"><span class="trend">↗ 8.2%</span> <span>vs. last month</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Available doctors</span><span class="stat-icon violet">⚕</span></div><strong>24</strong><div class="stat-foot"><span class="neutral">● On duty today</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Pending bills</span><span class="stat-icon orange">▤</span></div><strong>₹42,500</strong><div class="stat-foot"><span class="warning">12 invoices</span> <span>need attention</span></div></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel appointments-panel"><div class="panel-heading"><div><h2>Upcoming appointments</h2><p class="muted">Your next scheduled visits</p></div><a href="#appointments" class="text-link" data-goto="appointments">View all →</a></div>
+            <div class="table-wrap"><table><thead><tr><th>PATIENT</th><th>DOCTOR</th><th>TIME</th><th>STATUS</th></tr></thead><tbody id="upcomingRows">
+              <tr><td><div class="person"><div class="avatar peach">AM</div><div><b>Arjun Mehta</b><small>#PT-1048</small></div></div></td><td>Dr. Priya Shah<small class="subcell">Cardiology</small></td><td>09:30 AM</td><td><span class="pill confirmed">Confirmed</span></td></tr>
+              <tr><td><div class="person"><div class="avatar sky">SK</div><div><b>Sana Khan</b><small>#PT-1047</small></div></div></td><td>Dr. Rahul Verma<small class="subcell">Neurology</small></td><td>10:15 AM</td><td><span class="pill waiting">Waiting</span></td></tr>
+              <tr><td><div class="person"><div class="avatar mint">RV</div><div><b>Rohan Verma</b><small>#PT-1046</small></div></div></td><td>Dr. Ananya Rao<small class="subcell">Dermatology</small></td><td>11:00 AM</td><td><span class="pill confirmed">Confirmed</span></td></tr>
+              <tr><td><div class="person"><div class="avatar lavender">PS</div><div><b>Priya Singh</b><small>#PT-1045</small></div></div></td><td>Dr. Karan Patel<small class="subcell">Orthopedics</small></td><td>11:45 AM</td><td><span class="pill cancelled">Cancelled</span></td></tr>
+            </tbody></table></div>
+          </article>
+          <article class="panel doctors-panel"><div class="panel-heading"><div><h2>Doctors on duty</h2><p class="muted">Today’s medical team</p></div><a href="#doctors" class="text-link" data-goto="doctors">See all →</a></div>
+            <div class="doctor-list">
+              <div class="doctor"><div class="avatar peach">PS</div><div class="doctor-info"><b>Dr. Priya Shah</b><small>Cardiology</small></div><span class="online">Available</span></div>
+              <div class="doctor"><div class="avatar sky">RV</div><div class="doctor-info"><b>Dr. Rahul Verma</b><small>Neurology</small></div><span class="online">Available</span></div>
+              <div class="doctor"><div class="avatar mint">AR</div><div class="doctor-info"><b>Dr. Ananya Rao</b><small>Dermatology</small></div><span class="busy">In session</span></div>
+              <div class="doctor"><div class="avatar lavender">KP</div><div class="doctor-info"><b>Dr. Karan Patel</b><small>Orthopedics</small></div><span class="online">Available</span></div>
+            </div>
+          </article>
+        </div>
+        <div class="bottom-grid">
+          <article class="panel activity-panel"><div class="panel-heading"><div><h2>Recent activity</h2><p class="muted">Latest updates from your hospital</p></div></div>
+            <div class="activity"><span class="activity-dot blue-dot"></span><div><b>New patient registered</b><p>Meera Joshi was added to patient records.</p><small>10 minutes ago</small></div></div>
+            <div class="activity"><span class="activity-dot green-dot"></span><div><b>Appointment completed</b><p>Arjun Mehta visited Dr. Priya Shah.</p><small>35 minutes ago</small></div></div>
+            <div class="activity"><span class="activity-dot orange-dot"></span><div><b>Payment received</b><p>Invoice #INV-2081 · ₹2,500 received.</p><small>1 hour ago</small></div></div>
+          </article>
+          <article class="panel quick-panel"><div class="panel-heading"><div><h2>Quick actions</h2><p class="muted">Common tasks, one click away</p></div></div><div class="quick-actions">
+            <button data-open-modal="patientModal"><span class="quick-icon blue">＋</span><b>Add patient</b><small>Create a patient record</small></button>
+            <button data-open-modal="appointmentModal"><span class="quick-icon green">▣</span><b>Book appointment</b><small>Schedule a consultation</small></button>
+            <button data-goto="billing"><span class="quick-icon orange">₹</span><b>View billing</b><small>Check invoices and payments</small></button>
+          </div></article>
+        </div>
+        <footer>© 2026 CarePoint Hospital Management · Internship project demo</footer>
+      </section>
+
+      <section class="page" id="patients">
+        <div class="page-title-row"><div><div class="eyebrow">PATIENT RECORDS</div><h1>Patients</h1><p class="muted">Manage patient information and records.</p></div><button class="primary-btn" data-open-modal="patientModal">＋ Add patient</button></div>
+        <article class="panel"><div class="panel-heading"><div><h2>All patients</h2><p class="muted">Patient directory</p></div><input class="search" id="patientSearch" placeholder="⌕  Search patients..."></div><div class="table-wrap"><table><thead><tr><th>PATIENT</th><th>AGE</th><th>PHONE</th><th>GENDER</th><th>DATE ADDED</th></tr></thead><tbody id="patientRows"><tr><td><div class="person"><div class="avatar peach">AM</div><div><b>Arjun Mehta</b><small>#PT-1048</small></div></div></td><td>34</td><td>98765 43210</td><td>Male</td><td>14 Dec 2026</td></tr><tr><td><div class="person"><div class="avatar sky">SK</div><div><b>Sana Khan</b><small>#PT-1047</small></div></div></td><td>28</td><td>98765 12345</td><td>Female</td><td>13 Dec 2026</td></tr></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="appointments">
+        <div class="page-title-row"><div><div class="eyebrow">SCHEDULE & VISITS</div><h1>Appointments</h1><p class="muted">Track and schedule patient consultations.</p></div><button class="primary-btn" data-open-modal="appointmentModal">＋ New appointment</button></div>
+        <article class="panel"><div class="panel-heading"><div><h2>Appointment schedule</h2><p class="muted">All scheduled consultations</p></div><input class="search" id="appointmentSearch" placeholder="⌕  Search appointments..."></div><div class="table-wrap"><table><thead><tr><th>PATIENT</th><th>DOCTOR</th><th>DATE & TIME</th><th>REASON</th><th>STATUS</th></tr></thead><tbody id="appointmentRows"><tr><td>Arjun Mehta</td><td>Dr. Priya Shah</td><td>14 Dec · 09:30 AM</td><td>Routine check-up</td><td><span class="pill confirmed">Confirmed</span></td></tr></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="doctors">
+        <div class="page-title-row"><div><div class="eyebrow">MEDICAL TEAM</div><h1>Doctors</h1><p class="muted">Directory of hospital doctors and specialists.</p></div></div>
+        <div class="doctor-cards">
+          <article class="panel doctor-card"><div class="avatar peach big">PS</div><h3>Dr. Priya Shah</h3><p>Cardiology</p><span class="online">● Available</span><small>Mon – Fri · 9 AM – 2 PM</small></article>
+          <article class="panel doctor-card"><div class="avatar sky big">RV</div><h3>Dr. Rahul Verma</h3><p>Neurology</p><span class="online">● Available</span><small>Mon – Sat · 10 AM – 4 PM</small></article>
+          <article class="panel doctor-card"><div class="avatar mint big">AR</div><h3>Dr. Ananya Rao</h3><p>Dermatology</p><span class="busy">● In session</span><small>Tue – Sat · 11 AM – 5 PM</small></article>
+          <article class="panel doctor-card"><div class="avatar lavender big">KP</div><h3>Dr. Karan Patel</h3><p>Orthopedics</p><span class="online">● Available</span><small>Mon – Fri · 9 AM – 1 PM</small></article>
+        </div>
+      </section>
+
+      <section class="page" id="billing">
+        <div class="page-title-row"><div><div class="eyebrow">FINANCE & PAYMENTS</div><h1>Billing</h1><p class="muted">A simple overview of invoices and payments.</p></div><button class="primary-btn" id="invoiceBtn">＋ Create invoice</button></div>
+        <div class="stats-grid billing-stats"><article class="stat-card"><div class="stat-top"><span>Total revenue</span><span class="stat-icon green">₹</span></div><strong>₹2,84,500</strong><div class="stat-foot"><span class="trend">↗ 9.4%</span><span>this month</span></div></article><article class="stat-card"><div class="stat-top"><span>Paid invoices</span><span class="stat-icon blue">✓</span></div><strong>124</strong><div class="stat-foot">Successfully paid</div></article><article class="stat-card"><div class="stat-top"><span>Pending invoices</span><span class="stat-icon orange">◷</span></div><strong>12</strong><div class="stat-foot">Awaiting payment</div></article></div>
+        <article class="panel"><div class="panel-heading"><div><h2>Recent invoices</h2><p class="muted">Latest billing records</p></div></div><div class="table-wrap"><table><thead><tr><th>INVOICE ID</th><th>PATIENT</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody><tr><td>#INV-2081</td><td>Arjun Mehta</td><td>14 Dec 2026</td><td>₹2,500</td><td><span class="pill confirmed">Paid</span></td></tr><tr><td>#INV-2080</td><td>Sana Khan</td><td>13 Dec 2026</td><td>₹1,800</td><td><span class="pill waiting">Pending</span></td></tr><tr><td>#INV-2079</td><td>Rohan Verma</td><td>13 Dec 2026</td><td>₹3,200</td><td><span class="pill confirmed">Paid</span></td></tr></tbody></table></div></article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="patientModal"><form class="modal" id="patientForm"><button type="button" class="close-modal" aria-label="Close">×</button><div class="eyebrow">PATIENT RECORD</div><h2>Add new patient</h2><p class="muted">Enter the patient’s basic details below.</p><label>Full name<input name="name" required placeholder="e.g. Meera Joshi"></label><div class="form-row"><label>Age<input name="age" type="number" min="0" max="120" required placeholder="Age"></label><label>Gender<select name="gender" required><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select></label></div><label>Phone number<input name="phone" required placeholder="10-digit phone number" pattern="[0-9 +()-]{8,16}"></label><button class="primary-btn full-btn" type="submit">Save patient</button></form></div>
+  <div class="modal-backdrop" id="appointmentModal"><form class="modal" id="appointmentForm"><button type="button" class="close-modal" aria-label="Close">×</button><div class="eyebrow">SCHEDULE VISIT</div><h2>New appointment</h2><p class="muted">Add a consultation to the schedule.</p><label>Patient name<input name="patient" required placeholder="Patient full name"></label><label>Doctor<select name="doctor" required><option value="">Choose a doctor</option><option>Dr. Priya Shah</option><option>Dr. Rahul Verma</option><option>Dr. Ananya Rao</option><option>Dr. Karan Patel</option></select></label><div class="form-row"><label>Date<input name="date" type="date" required></label><label>Time<input name="time" type="time" required></label></div><label>Reason for visit<input name="reason" required placeholder="e.g. Routine check-up"></label><button class="primary-btn full-btn" type="submit">Book appointment</button></form></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
